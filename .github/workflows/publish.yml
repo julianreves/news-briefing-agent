@@ -1,0 +1,36 @@
+# Runs when the daily task pushes a recording to a branch called claude/audio-YYYY-MM-DD.
+# It saves the MP3 as a Release and deletes that branch.
+name: Save episode
+
+on:
+  push:
+    branches: ['claude/audio-*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: save-episode
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Save the recording as a Release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          day="${GITHUB_REF_NAME#claude/audio-}"
+          file="episodes/$day.mp3"
+          test -f "$file" || { echo "No $file on this branch"; exit 1; }
+          if gh release view "ep-$day" >/dev/null 2>&1; then
+            gh release upload "ep-$day" "$file" --clobber
+          else
+            gh release create "ep-$day" "$file" --target main --title "Episode $day" \
+              --notes-file <(cat "episodes/$day.md" 2>/dev/null || echo "Episode $day")
+          fi
+          git push origin --delete "$GITHUB_REF_NAME"
+

@@ -1,0 +1,5 @@
+voice/models/
+__pycache__/
+.DS_Store
+episodes/*.mp3
+dist/
