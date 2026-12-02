@@ -4,7 +4,7 @@ Use this when the person says something like "set up my briefing". Your job is t
 
 Start with one or two sentences: you will ask a few questions, record a short sample and then show them how to make it run every day.
 
-First, check that you can reach the news: download any feed listed in `templates/sources/world.md` with `curl`. If it is blocked, stop and help them fix it before asking anything else. In claude.ai/code they need an environment with **Network access** set to **Full**: on the screen for a new session, open the environment selector under the message box, choose **New environment**, name it `News`, set Network access to Full and add it. Then they start a new session with that environment.
+First, check that you can reach the news: download any feed listed in `templates/sources/world.md` with `curl`. If it is blocked, stop and help them fix it before asking anything else. In claude.ai/code they need an environment with **Network access** set to **Full**: on the screen for a new session, open the environment selector under the message box, choose **New environment**, name it `News`, open **Network access**, choose **Full** and press **Add environment**. Then they start a new session with that environment.
 
 Ask these one small group at a time, and offer a default for each:
 
@@ -24,9 +24,9 @@ Then:
 6. Save their three personal files to the **main** branch: commit them and run `git push origin HEAD:main`. The daily task only reads the main branch, so this step matters. If the push is refused, open a pull request and ask them to press Merge. Then confirm the files are on main.
 7. Finish by telling them how to schedule it, exactly like this, in their language:
    - Go to https://claude.ai/code/routines and click **New task** (or **New routine**). If it offers a choice, pick **Set up manually**.
-   - Paste this as the instructions: `Read prompts/daily-run.md and do today's run.`
+   - Name it `Daily briefing` and paste this as the instructions: `Read prompts/daily-run.md and do today's run.`
    - Choose a daily schedule, at least 30 minutes before they want to listen.
    - Choose this repository and the `News` environment.
-   - Remove every connector. The task reads web pages and does not need access to their email or files.
+   - Open **Advanced settings** and remove every connector. The task reads web pages and does not need access to their email or files.
    - Create it and press **Run now** once.
    - Every episode appears under **Releases** on the repository's page.

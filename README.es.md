@@ -10,37 +10,37 @@ Necesitan un plan de paga de Claude (Pro, Max, Team o Enterprise) y una cuenta g
 
 ## 1. Hagan su propia copia
 
-Abran [este enlace](https://github.com/julianreves/news-briefing-agent/generate), dejen el nombre, elijan **Private** y opriman **Create repository**.
+Abran [este enlace](https://github.com/julianreves/news-briefing-agent/generate), pónganle `my-news-briefing` a su copia, elijan **Private** y opriman **Create repository**.
 
 ## 2. Dejen entrar a Claude
 
-1. [Den acceso a Claude](https://github.com/apps/claude/installations/new) a su copia. Elijan **Only select repositories**, seleccionen `news-briefing-agent` e instalen.
+1. [Den acceso a Claude](https://github.com/apps/claude/installations/new) a su copia. Elijan **Only select repositories**, seleccionen `my-news-briefing` e instalen.
 2. Abran [claude.ai/code](https://claude.ai/code) y conecten GitHub si lo pide.
-3. Abran el selector de entorno que está debajo de la caja de mensaje y elijan **New environment**. Pónganle `News`, seleccionen **Full** en **Network access** y agréguenlo.
+3. Abran el selector de entorno que está debajo de la caja de mensaje y elijan **New environment**. Pónganle `News`, abran **Network access**, elijan **Full** y opriman **Add environment**.
 
 El acceso Full permite que la tarea lea cualquier sitio, que es lo que necesita para las noticias. No guarden contraseñas ni llaves en su copia.
 
 ## 3. Dejen que Claude lo configure
 
-Abran una sesión en su copia, con el entorno `News`, y manden:
+Abran una sesión en `my-news-briefing`, con el entorno `News`, y manden:
 
 ```
 Configura mi resumen de noticias. Lee prompts/setup.md y guíame en español, una pregunta a la vez.
 ```
 
-Claude pregunta por su idioma, sus países y la duración, y después graba una muestra corta.
+Claude pregunta por su idioma, sus países y la duración, y después graba una muestra corta. Cuando les guste, contesten **Está bien** para que Claude guarde su configuración.
 
 ## 4. Prográmenlo
 
 1. Entren a [claude.ai/code/routines](https://claude.ai/code/routines) y opriman **New task**. Si les da a elegir, escojan **Set up manually**.
-2. Peguen esto como las instrucciones:
+2. Pónganle `Daily briefing` y peguen esto como las instrucciones:
 
    ```
    Read prompts/daily-run.md and do today's run.
    ```
 
 3. Elijan un horario diario al menos 30 minutos antes de la hora en que quieran escuchar, su copia y el entorno `News`.
-4. Quiten todos los conectores. La tarea no necesita su correo ni sus archivos.
+4. Abran **Advanced settings** y quiten todos los conectores. La tarea no necesita su correo ni sus archivos.
 5. Créenla y opriman **Run now** una vez.
 
 Cada episodio aparece en **Releases**, en la página de su repositorio. Claude también puede adjuntar el MP3 en la ejecución.
